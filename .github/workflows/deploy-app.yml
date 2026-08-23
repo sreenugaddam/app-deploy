@@ -17,4 +17,4 @@ jobs:
         uses: actions/checkout@v4
       
       - name: Deploy app
-        run: echo "Deploying appâ€
+        run: echo "Deploying app. . ."
