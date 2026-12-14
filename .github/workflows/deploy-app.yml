@@ -5,16 +5,28 @@ on:
     branches:
       - main
     types: [opened, synchronize]
+
   push:
     branches:
       - main
 
 jobs:
-  deploy:
+  validate:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      
+
+      - name: Validate changes
+        run: echo "Validating deployment changes..."
+
+  deploy:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Deploy app
-        run: echo "Deploying app. . ."
+        run: echo "Deploying app..."
